@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10141d">
+<meta name="description" content="Bestia Training: tu entrenador personal con misiones, niveles y progreso.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Bestia Training</title>
+<style>
+:root{--bg:#10141d;--panel:#1b2330;--panel2:#242f40;--muted:#9aa8bb;--text:#f4f7fb;--green:#55d69e;--gold:#f3c969;--line:#344154}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.app{max-width:520px;margin:auto;min-height:100dvh;padding:18px 16px 96px}
+header{display:flex;justify-content:space-between;align-items:center;margin:4px 0 18px}
+.brand{font-weight:900;letter-spacing:1.4px;font-size:18px}.sub{font-size:10px;color:var(--muted);letter-spacing:1px}
+.pill{font-size:11px;padding:6px 10px;border-radius:30px;background:#203b32;color:var(--green);font-weight:700}
+h1{font-size:27px;line-height:1.1;margin:4px 0 8px}h2{font-size:19px;margin:0 0 6px}p{color:var(--muted);margin:0;line-height:1.45}
+.card{background:var(--panel);border:1px solid #283345;border-radius:20px;padding:16px;margin:13px 0}
+.hero{background:linear-gradient(140deg,#1b2b30,#1b2330 62%,#2b2636);position:relative;overflow:hidden}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.avatar{width:94px;height:94px;border-radius:25px;background:#29384c;display:grid;place-items:center;font-size:54px;flex-shrink:0;border:1px solid #43536a}
+.small{font-size:12px;color:var(--muted)}.stats{display:flex;gap:9px;margin-top:14px}.stat{flex:1;background:#121a26;border-radius:13px;padding:10px}.stat b{display:block;font-size:18px}.stat span{font-size:11px;color:var(--muted)}
+.progress{height:9px;background:#3a4658;border-radius:20px;overflow:hidden;margin:9px 0 5px}.progress>i{display:block;height:100%;width:0;background:var(--green);border-radius:20px;transition:width .25s}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mission{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.mission:last-child{border:0}
+.check{width:25px;height:25px;accent-color:var(--green);flex-shrink:0}
+.mission strong{display:block;font-size:14px}.mission small{color:var(--muted);font-size:12px}
+button{border:0;border-radius:13px;padding:13px 15px;background:var(--green);color:#102019;font-weight:800;font-size:14px;width:100%;cursor:pointer}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+nav{position:fixed;bottom:0;left:0;right:0;background:#151c27;border-top:1px solid #2b3545;display:flex;justify-content:center;gap:4px;padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:5}
+nav button{max-width:170px;background:transparent;color:var(--muted);padding:9px 12px;font-size:12px}
+nav button.active{background:#253244;color:var(--green)}
+.page{display:none}.page.active{display:block}
+.tag{font-size:10px;color:var(--green);font-weight:800;letter-spacing:.8px}
+.level{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.level:last-child{border:0}.level .emoji{font-size:30px;width:45px;text-align:center}
+.lock{opacity:.45}.day{background:var(--panel);padding:13px;border-radius:14px;margin:9px 0;border:1px solid #293548}
+.day b{display:block;margin-bottom:4px}.day small{color:var(--muted);line-height:1.5}
+.notice{font-size:12px;background:#292b27;color:#e8d7a4;padding:11px;border-radius:12px;line-height:1.4}
+footer{text-align:center;color:#69788e;font-size:10px;margin-top:20px}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">⚡ BESTIA TRAINING</div><div class="sub">TU CAMINO HACIA LA FUERZA</div></div><span class="pill">BETA 01</span></header>
+
+<section id="home" class="page active">
+  <div class="card hero">
+    <div class="hero-top">
+      <div><div class="tag">TU PERSONAJE</div><h1 id="rank">Aprendiz guerrero</h1><p id="rankline">Nivel 2 · Principiante intermedio</p></div>
+      <div class="avatar" id="avatar">🛡️</div>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="row small"><span id="xptext">0 / 200 XP para el siguiente nivel</span><span id="percent">0%</span></div>
+    <div class="stats">
+      <div class="stat"><b id="xp">0 ⭐</b><span>Experiencia total</span></div>
+      <div class="stat"><b id="done">0</b><span>Misiones completadas</span></div>
+      <div class="stat"><b id="streak">0 🔥</b><span>Días de racha</span></div>
+    </div>
+  </div>
+  <div class="row"><div><div class="tag">MISIÓN DE HOY</div><h2 id="todayTitle">Pecho y tríceps</h2><p class="small" id="todaySub">Completa la sesión con buena técnica.</p></div><span class="pill" id="dayPill">LUNES</span></div>
+  <div class="card" id="workout"></div>
+  <div class="notice">Entrena con control. Si aparece dolor articular, detente. Deja 2–3 repeticiones en reserva y descansa entre series.</div>
+  <button class="secondary" style="margin-top:12px" id="reset">Reiniciar progreso de prueba</button>
+</section>
+
+<section id="route" class="page">
+  <div class="tag">TU PROGRESIÓN</div><h1>Ruta de evolución</h1><p>Gana experiencia entrenando de forma constante. Los niveles no se desbloquean por entrenar con dolor ni por hacer repeticiones sin técnica.</p>
+  <div class="card">
+    <div class="level"><div class="emoji">🛡️</div><div><b>Aprendiz guerrero</b><div class="small">Nivel inicial · Principiante intermedio</div></div><span class="pill">ACTUAL</span></div>
+    <div class="level" id="lv3"><div class="emoji">⚔️</div><div><b>Guerrero disciplinado</b><div class="small">Nivel 3 · 200 XP</div></div></div>
+    <div class="level" id="lv4"><div class="emoji">🦾</div><div><b>Guerrero avanzado</b><div class="small">Nivel 4 · 500 XP</div></div></div>
+    <div class="level" id="lv5"><div class="emoji">👑</div><div><b>Campeón</b><div class="small">Nivel 5 · 900 XP</div></div></div>
+  </div>
+  <h2>Plan semanal</h2>
+  <div class="day"><b>Lunes · Pecho y tríceps</b><small>Lagartijas 3×10–12 · inclinadas 2×10 · pike 2×6 · plancha 2×30 s</small></div>
+  <div class="day"><b>Martes · Piernas y abdomen</b><small>Sentadillas 3×12–15 · zancadas 2×8 por pierna · puente 3×12 · pantorrillas 2×15 · dead bug 2×8 por lado</small></div>
+  <div class="day"><b>Miércoles · Espalda y bíceps</b><small>Remo con mochila 3×10–12 · curl 2×10–12 · superman 2×10 · aperturas inversas 2×10</small></div>
+  <div class="day"><b>Jueves · Recuperación activa</b><small>Caminata suave 20 min y movilidad 10 min.</small></div>
+  <div class="day"><b>Viernes · Cuerpo completo</b><small>Lagartijas 2×10 · remo 3×10 · sentadillas 2×12 · dead bug 2×8 por lado · plancha 2×30 s</small></div>
+  <div class="day"><b>Sábado · Piernas y resistencia</b><small>Zancadas 2×8 por pierna · puente 2×15 · pantorrillas 2×15 · jumping jacks 3×20 s</small></div>
+  <div class="day"><b>Domingo · Descanso</b><small>Recuperación completa o paseo tranquilo.</small></div>
+</section>
+
+<section id="profile" class="page">
+  <div class="tag">TU PERFIL</div><h1>Tu progreso</h1>
+  <div class="card"><h2>Perfil de entrenamiento</h2><p>Principiante intermedio</p><div class="level"><div class="emoji">💪</div><div><b>Lagartijas</b><div class="small">Referencia inicial: 20 seguidas</div></div></div><div class="level"><div class="emoji">🦵</div><div><b>Sentadillas</b><div class="small">Referencia inicial: 30 seguidas</div></div></div><div class="level"><div class="emoji">⏱️</div><div><b>Plancha</b><div class="small">Referencia inicial: 30–60 segundos</div></div></div><div class="level"><div class="emoji">🧗</div><div><b>Dominadas</b><div class="small">Referencia inicial: todavía ninguna</div></div></div></div>
+  <div class="notice">Tus marcas iniciales son referencias, no pruebas que debas repetir todos los días. La rutina se ajustará según técnica, recuperación y facilidad.</div>
+  <button class="secondary" id="clear">Borrar todos mis datos guardados</button>
+</section>
+<footer>BESTIA TRAINING · Versión inicial · Entrena con inteligencia.</footer>
+</div>
+<nav><button class="active" data-page="home">🏠 Inicio</button><button data-page="route">🗺️ Ruta</button><button data-page="profile">👤 Perfil</button></nav>
+<script>
+const KEY='bestia-training-v1';
+const plan=[
+ {day:'LUNES',title:'Pecho y tríceps',items:[['Lagartijas','3 series · 10–12 repeticiones'],['Lagartijas inclinadas','2 series · 10 repeticiones'],['Pike push-ups','2 series · 6 repeticiones'],['Plancha','2 series · 30 segundos']]},
+ {day:'MARTES',title:'Piernas y abdomen',items:[['Sentadillas','3 series · 12–15 repeticiones'],['Zancadas','2 series · 8 por pierna'],['Puente de glúteos','3 series · 12 repeticiones'],['Pantorrillas','2 series · 15 repeticiones'],['Dead bug','2 series · 8 por lado']]},
+ {day:'MIÉRCOLES',title:'Espalda y bíceps',items:[['Remo con mochila','3 series · 10–12 repeticiones'],['Curl con mochila','2 series · 10–12 repeticiones'],['Superman','2 series · 10 repeticiones'],['Aperturas inversas','2 series · 10 repeticiones']]},
+ {day:'JUEVES',title:'Recuperación activa',items:[['Caminata suave','20 minutos'],['Movilidad','10 minutos']]},
+ {day:'VIERNES',title:'Cuerpo completo',items:[['Lagartijas','2 series · 10 repeticiones'],['Remo con mochila','3 series · 10 repeticiones'],['Sentadillas','2 series · 12 repeticiones'],['Dead bug','2 series · 8 por lado'],['Plancha','2 series · 30 segundos']]},
+ {day:'SÁBADO',title:'Piernas y resistencia',items:[['Zancadas','2 series · 8 por pierna'],['Puente de glúteos','2 series · 15 repeticiones'],['Pantorrillas','2 series · 15 repeticiones'],['Jumping jacks','3 series · 20 segundos']]},
+ {day:'DOMINGO',title:'Descanso',items:[['Recuperación','Hoy no hay entrenamiento intenso.']]}
+];
+let state=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{xp:0,done:0,completed:{},streak:0,lastDate:''}}catch(e){return {xp:0,done:0,completed:{},streak:0,lastDate:''}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function todayIndex(){return (new Date().getDay()+6)%7}
+function render(){
+ const d=plan[todayIndex()];document.getElementById('todayTitle').textContent=d.title;document.getElementById('todaySub').textContent=todayIndex()===6?'Día de recuperación.': 'Completa tu misión con buena técnica.';document.getElementById('dayPill').textContent=d.day;
+ const key=new Date().toISOString().slice(0,10);const done=state.completed[key]||[];
+ document.getElementById('workout').innerHTML=d.items.map((it,i)=>`<label class="mission"><input class="check" type="checkbox" data-i="${i}" ${done.includes(i)?'checked':''}><span><strong>${it[0]}</strong><small>${it[1]}</small></span></label>`).join('')+`<p class="small" style="margin-top:10px">Marca cada ejercicio al terminarlo. XP: 10 por ejercicio.</p>`;
+ document.querySelectorAll('.check').forEach(c=>c.addEventListener('change',e=>toggle(+e.target.dataset.i,e.target.checked)));
+ let level=state.xp>=900?5:state.xp>=500?4:state.xp>=200?3:2;
+ let names={2:'Aprendiz guerrero',3:'Guerrero disciplinado',4:'Guerrero avanzado',5:'Campeón'};
+ let icons={2:'🛡️',3:'⚔️',4:'🦾',5:'👑'};
+ let base={2:0,3:200,4:500,5:900}[level],next={2:200,3:500,4:900,5:1200}[level],pct=Math.min(100,Math.round((state.xp-base)/(next-base)*100));
+ document.getElementById('rank').textContent=names[level];document.getElementById('rankline').textContent='Nivel '+level+' · Principiante intermedio';document.getElementById('avatar').textContent=icons[level];
+ document.getElementById('xp').textContent=state.xp+' ⭐';document.getElementById('done').textContent=state.done;document.getElementById('streak').textContent=state.streak+' 🔥';document.getElementById('xptext').textContent=state.xp+' / '+next+' XP';document.getElementById('bar').style.width=pct+'%';document.getElementById('percent').textContent=pct+'%';
+ [3,4,5].forEach(n=>document.getElementById('lv'+n).classList.toggle('lock',level<n));
+}
+function toggle(i,on){
+ const key=new Date().toISOString().slice(0,10);state.completed[key]=state.completed[key]||[];let a=state.completed[key],has=a.includes(i);
+ if(on&&!has){a.push(i);state.xp+=10;state.done++;let today=new Date().toDateString();if(state.lastDate!==today){state.streak=state.lastDate?state.streak+1:1;state.lastDate=today}}
+ if(!on&&has){a.splice(a.indexOf(i),1);state.xp=Math.max(0,state.xp-10);state.done=Math.max(0,state.done-1)}
+ save();
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));b.classList.add('active');document.getElementById(b.dataset.page).classList.add('active')}));
+document.getElementById('reset').onclick=()=>{if(confirm('¿Reiniciar la demostración?')){state={xp:0,done:0,completed:{},streak:0,lastDate:''};save()}};
+document.getElementById('clear').onclick=()=>{if(confirm('¿Borrar todo el progreso guardado?')){localStorage.removeItem(KEY);state=load();render()}};
+render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body></html>

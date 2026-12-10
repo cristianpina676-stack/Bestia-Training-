@@ -1,0 +1,12 @@
+BESTIA TRAINING - PRIMERA VERSION
+Esta es una PWA/prototipo web inicial, no un APK nativo.
+Incluye misiones semanales, XP, niveles, personaje por emoji y guardado local en el navegador.
+
+Para probar:
+1. Publica estos archivos en un hosting HTTPS (por ejemplo, GitHub Pages o Netlify).
+2. Abre la URL en Chrome en tu Samsung.
+3. Menú ⋮ > Añadir a pantalla de inicio / Instalar aplicación.
+
+El progreso queda guardado en el almacenamiento local del navegador de ese dispositivo.
+No borres los datos del sitio si quieres conservarlo.
+La racha y el sistema XP son una primera implementación y se perfeccionarán.

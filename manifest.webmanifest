@@ -1,0 +1,10 @@
+{
+  "name": "Bestia Training",
+  "short_name": "Bestia",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#10141d",
+  "theme_color": "#10141d",
+  "description": "Tu entrenador personal con misiones, niveles y progreso.",
+  "icons": []
+}
