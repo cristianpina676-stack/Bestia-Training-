@@ -35,7 +35,7 @@
  <div class="row" style="margin:14px 0"><span class="pill" id="trainDay"></span><span class="tiny muted" id="trainProgress"></span></div>
  <div class="bar"><i id="trainBar"></i></div>
  <div id="exerciseList"></div>
- <div class="timer"><div class="eyebrow">DESCANSO ENTRE SERIES</div><div class="timer-number" id="timerDisplay">01:30</div><div class="timer-options"><button class="btn secondary smallbtn" onclick="setTimer(60)">60 s</button><button class="btn secondary smallbtn" onclick="setTimer(90)">90 s</button><button class="btn secondary smallbtn" onclick="setTimer(120)">120 s</button></div><div class="row" style="gap:8px;margin-top:10px"><button class="btn" onclick="startTimer()">INICIAR</button><button class="btn secondary" onclick="pauseTimer()">PAUSAR</button><button class="btn ghost" onclick="resetTimer()">REINICIAR</button></div></div>
+ <div class="timer"><div class="eyebrow">DESCANSO ENTRE SERIES</div><div class="timer-number" id="timerDisplay">01:30</div><div class="timer-options"><button class="btn secondary smallbtn" onclick="setTimer(60)">60 s</button><button class="btn secondary smallbtn" onclick="setTimer(90)">90 s</button><button class="btn secondary smallbtn" onclick="setTimer(120)">120 s</button></div><div class="row" style="gap:8px;margin-top:10px"><button class="btn" onclick="startTimer()">INICIAR</button><button class="btn secondary" onclick="pauseTimer()">PAUSAR</button><button class="btn ghost" onclick="resetTimer()">REINICIAR</button></div><button class="btn secondary" style="margin-top:10px" onclick="unlockAudio();bell()">PROBAR CAMPANA</button></div>
  <div class="notice">Completa las series con buena técnica. Al registrar una serie, el descanso arranca solo y la campana suena al llegar a 00.</div>
 </section>
 
@@ -73,12 +73,13 @@ const plan=[
  {day:'DOMINGO',title:'Descanso del guerrero',art:'🌙',desc:'Hoy toca recuperación completa.',items:[['Paseo tranquilo opcional','10–20 minutos','🌳',1,'Opcional'],['Movilidad suave opcional','5 minutos','🧘',1,'Opcional']]}
 ];
 const levels=[{n:2,xp:0,name:'Aprendiz guerrero',icon:'🛡️',desc:'Has iniciado tu camino.'},{n:3,xp:200,name:'Guerrero disciplinado',icon:'⚔️',desc:'La disciplina empieza a forjarte.'},{n:4,xp:500,name:'Guerrero avanzado',icon:'🦾',desc:'Tu constancia se hace notar.'},{n:5,xp:900,name:'Campeón',icon:'👑',desc:'Has dominado los fundamentos.'},{n:6,xp:1500,name:'Leyenda viviente',icon:'🐉',desc:'Tu aventura continúa.'}];
+const TROPHY='<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#ffda86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4"/><path d="M12 13v6.5M9 19.5h6"/></svg>';
 const ACH=[
  {id:'first',i:'🌱',n:'Primer paso',d:'Completa 1 ejercicio',t:()=>state.done>=1},
  {id:'mission',i:'⚔️',n:'Primera misión',d:'Registra tu primer día',t:()=>state.history.length>=1},
  {id:'streak3',i:'🔥',n:'Racha de 3',d:'3 días seguidos',t:()=>currentStreak()>=3},
  {id:'xp100',i:'⭐',n:'Cien XP',d:'Consigue 100 XP',t:()=>state.xp>=100},
- {id:'lvl3',i:'🏆',n:'Nivel 3',d:'Alcanza nivel 3',t:()=>state.xp>=200},
+ {id:'lvl3',i:TROPHY,n:'Nivel 3',d:'Alcanza nivel 3',t:()=>state.xp>=200},
  {id:'legend',i:'🐉',n:'Leyenda',d:'Alcanza nivel 6',t:()=>state.xp>=1500}
 ];
 
@@ -157,7 +158,7 @@ function completeSet(ei,si){
   }else{
     setTimer(preset);startTimer();toast('Serie registrada · descanso en marcha');
   }
-  If(today().day().day !== 'DOMINGO' && today().items.every ((it,i)=>(day[i]||[].length>=it[3]&&!state.sessionBonus[d]){
+  if(today().items.every((it,i)=>(day[i]||[]).length>=it[3])&&!state.sessionBonus[d]){
     state.sessionBonus[d]=true;state.xp+=20;fx('+20 XP');toast('¡MISIÓN COMPLETADA! +20 XP EXTRA 🏆');
   }
   save();
@@ -283,4 +284,4 @@ render();updateTimer();
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body>
- </html>
+                                                                                                                                                                                                                                                                                                                                                                                                </html>
