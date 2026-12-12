@@ -157,7 +157,7 @@ function completeSet(ei,si){
   }else{
     setTimer(preset);startTimer();toast('Serie registrada · descanso en marcha');
   }
-  if(today().items.every((it,i)=>(day[i]||[]).length>=it[3])&&!state.sessionBonus[d]){
+  If(today().day().day !== 'DOMINGO' && today().items.every ((it,i)=>(day[i]||[].length>=it[3]&&!state.sessionBonus[d]){
     state.sessionBonus[d]=true;state.xp+=20;fx('+20 XP');toast('¡MISIÓN COMPLETADA! +20 XP EXTRA 🏆');
   }
   save();
